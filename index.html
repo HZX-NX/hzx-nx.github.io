@@ -45,6 +45,7 @@
         <div class="hero-actions">
           <a href="#papers" class="btn btn-primary">浏览前沿论文</a>
           <a href="#research" class="btn btn-ghost">查看研究方向</a>
+          <a href="https://github.com/HZX-NX" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">GitHub 主页 ↗</a>
         </div>
         <div class="hero-stats">
           <div class="stat">
@@ -150,14 +151,25 @@
     <!-- 科研博客 -->
     <section id="blog" class="section reveal">
       <div class="section-inner">
-        <div class="section-heading">
-          <p class="section-label">LAB NOTES</p>
-          <h2>科研博客</h2>
-          <p class="section-desc">实验记录、方法复盘与工具评测，写给未来的自己。</p>
+        <div class="section-heading section-heading-row">
+          <div>
+            <p class="section-label">LAB NOTES</p>
+            <h2>科研博客</h2>
+            <p class="section-desc">实验记录、方法复盘与工具评测，写给未来的自己。</p>
+          </div>
+          <a
+            class="btn btn-primary btn-sm"
+            href="https://github.com/HZX-NX/hzx-nx.github.io/discussions/new"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="跳转到 GitHub Discussions 发布新帖"
+          >
+            + 发布新帖
+          </a>
         </div>
 
         <div class="blog-grid">
-          <article class="glass-card blog-card">
+          <article class="glass-card blog-card" data-blog-id="prime-editing">
             <div class="blog-meta">
               <time datetime="2026-12-18">2026-12-18</time>
               <span class="blog-tag">基因编辑</span>
@@ -167,10 +179,16 @@
               梳理近期关于 RNP 递送、AAV 载荷限制与脂质纳米颗粒靶向性的文献，讨论在终末分化细胞中
               提高先导编辑效率的几个务实策略。
             </p>
-            <a href="#blog" class="text-link" data-blog-link="prime-editing">阅读全文 →</a>
+            <div class="blog-actions">
+              <a href="#blog" class="text-link" data-blog-link="prime-editing">阅读全文 →</a>
+              <button class="like-btn" type="button" data-like-id="prime-editing" aria-label="点赞" aria-pressed="false">
+                <span class="like-icon" aria-hidden="true">👍</span>
+                <span class="like-count">0</span>
+              </button>
+            </div>
           </article>
 
-          <article class="glass-card blog-card">
+          <article class="glass-card blog-card" data-blog-id="batch-correction">
             <div class="blog-meta">
               <time datetime="2026-12-05">2026-12-05</time>
               <span class="blog-tag">生物信息学</span>
@@ -180,10 +198,16 @@
               用几个公开数据集对比 Harmony、scVI 与 Seurat CCA 的表现，强调过度校正对真实生物
               学差异的抹除风险，并给出可视化检查清单。
             </p>
-            <a href="#blog" class="text-link" data-blog-link="batch-correction">阅读全文 →</a>
+            <div class="blog-actions">
+              <a href="#blog" class="text-link" data-blog-link="batch-correction">阅读全文 →</a>
+              <button class="like-btn" type="button" data-like-id="batch-correction" aria-label="点赞" aria-pressed="false">
+                <span class="like-icon" aria-hidden="true">👍</span>
+                <span class="like-count">0</span>
+              </button>
+            </div>
           </article>
 
-          <article class="glass-card blog-card">
+          <article class="glass-card blog-card" data-blog-id="cell-free">
             <div class="blog-meta">
               <time datetime="2026-11-22">2026-11-22</time>
               <span class="blog-tag">合成生物学</span>
@@ -193,7 +217,13 @@
               记录一次无细胞体系冻干保护的尝试：海藻糖与蔗糖配比、复水条件对 GFP 产量的影响，
               以及和传统细胞表达相比的边界条件。
             </p>
-            <a href="#blog" class="text-link" data-blog-link="cell-free">阅读全文 →</a>
+            <div class="blog-actions">
+              <a href="#blog" class="text-link" data-blog-link="cell-free">阅读全文 →</a>
+              <button class="like-btn" type="button" data-like-id="cell-free" aria-label="点赞" aria-pressed="false">
+                <span class="like-icon" aria-hidden="true">👍</span>
+                <span class="like-count">0</span>
+              </button>
+            </div>
           </article>
         </div>
       </div>
@@ -206,16 +236,40 @@
           <p class="section-label">DISCUSSION</p>
           <h2>学术交流留言</h2>
           <p class="section-desc">
-            由 Giscus 驱动，评论以 GitHub Discussions 形式保存在
-            <code>HZX-NX/hzx-nx.github.io</code> 仓库中。登录 GitHub 账号即可留言。
+            使用 <strong>GitHub 账号登录即完成注册</strong>（GitHub 账号注册时已由 GitHub 完成邮箱校验，本站不再重复发验证码）。
+            评论以 GitHub Discussions 形式保存在
+            <code>HZX-NX/hzx-nx.github.io</code> 仓库中，由 Giscus 驱动。
+          </p>
+          <p class="section-desc section-desc-note">
+            <strong>发布新帖 / 查看全部讨论：</strong>
+            <a href="https://github.com/HZX-NX/hzx-nx.github.io/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions ↗</a>
+            &nbsp;·&nbsp;
+            <strong>站长主页：</strong>
+            <a href="https://github.com/HZX-NX" target="_blank" rel="noopener noreferrer">HZX-NX ↗</a>
           </p>
         </div>
 
         <div class="giscus-wrap">
           <div class="giscus" id="giscus-container"></div>
           <div class="giscus-setup-notice" id="giscus-notice" hidden>
-            <p>评论区尚未完成 Giscus 配置。请按 <code>assets/js/main.js</code> 中 <code>GISCUS_CONFIG</code> 的注释填写 <code>repoId</code> 与 <code>categoryId</code> 后刷新。</p>
+            <p>
+              评论区尚未完成 Giscus 配置。请按 <code>assets/js/main.js</code> 中 <code>GISCUS_CONFIG</code>
+              的注释填写 <code>repoId</code> 与 <code>categoryId</code> 后刷新。
+            </p>
+            <p class="notice-extra">
+              配置完成后：任何用户用 GitHub 账号登录即可发言；仓库 owner <strong>HZX-NX</strong>
+              可在 GitHub Discussions 页面直接删除任意人的发言（GitHub 内置权限，无需站点代码）。
+            </p>
           </div>
+        </div>
+
+        <div class="permission-note">
+          <h3>权限说明</h3>
+          <ul>
+            <li><strong>普通用户</strong>：用 GitHub 账号登录后可发帖、评论、点赞（GitHub reactions）。</li>
+            <li><strong>HZX-NX（仓库 owner）</strong>：拥有 Discussions 的最高管理权限，可在 GitHub Discussions 页面直接删除任意人的博客发言，无需站点代码介入。</li>
+            <li><strong>本地点赞</strong>：博客卡片上的 👍 计数保存在浏览器 localStorage，仅本机可见；如需跨设备真实点赞，请到对应 GitHub Discussion 使用 reactions。</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -228,6 +282,13 @@
       <p class="footer-meta">
         Powered by <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a>
         · 内容采用 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+      </p>
+      <p class="footer-links">
+        <a href="https://github.com/HZX-NX" target="_blank" rel="noopener noreferrer">HZX-NX 的 GitHub 主页 ↗</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/HZX-NX/hzx-nx.github.io" target="_blank" rel="noopener noreferrer">站点仓库 ↗</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/HZX-NX/hzx-nx.github.io/discussions" target="_blank" rel="noopener noreferrer">讨论区 ↗</a>
       </p>
     </div>
   </footer>

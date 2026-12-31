@@ -1,7 +1,8 @@
 /* ============================================================
    BioResearch — main.js
    功能：导航平滑滚动与高亮、滚动渐入、分子背景、
-        arXiv 论文同步（多级代理回退）、Giscus 加载
+        arXiv 论文同步（多级代理回退）、Giscus 加载、
+        博客本地点赞（localStorage）
    ============================================================ */
 
 (function () {
@@ -553,20 +554,92 @@
   loadGiscus();
 
   /* ============================================================
-     6. 页脚年份
+     6. 博客本地点赞（localStorage）
+     ------------------------------------------------------------
+     说明：GitHub Pages 是纯静态托管，没有后端数据库，
+     因此点赞计数保存在用户浏览器的 localStorage 中，仅本机可见。
+     如需跨设备、全局共享的真实点赞，请使用 GitHub Discussion 的 reactions。
+     ============================================================ */
+  const LIKE_STORAGE_KEY = "bioresearch_likes_v1";
+
+  function readLikes() {
+    try {
+      const raw = window.localStorage.getItem(LIKE_STORAGE_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (err) {
+      console.warn("读取本地点赞数据失败：", err);
+      return {};
+    }
+  }
+
+  function writeLikes(data) {
+    try {
+      window.localStorage.setItem(LIKE_STORAGE_KEY, JSON.stringify(data));
+    } catch (err) {
+      console.warn("保存本地点赞数据失败：", err);
+    }
+  }
+
+  function updateLikeButton(btn, state) {
+    const countEl = btn.querySelector(".like-count");
+    if (countEl) {
+      countEl.textContent = String(state.count || 0);
+    }
+    const liked = Boolean(state.liked);
+    btn.classList.toggle("liked", liked);
+    btn.setAttribute("aria-pressed", String(liked));
+  }
+
+  function initBlogLikes() {
+    const likeButtons = $$("[data-like-id]");
+    if (!likeButtons.length) return;
+
+    const likes = readLikes();
+
+    likeButtons.forEach((btn) => {
+      const id = btn.dataset.likeId;
+      const state = likes[id] || { count: 0, liked: false };
+      updateLikeButton(btn, state);
+
+      btn.addEventListener("click", () => {
+        const all = readLikes();
+        const current = all[id] || { count: 0, liked: false };
+
+        if (current.liked) {
+          current.count = Math.max(0, (current.count || 1) - 1);
+          current.liked = false;
+        } else {
+          current.count = (current.count || 0) + 1;
+          current.liked = true;
+        }
+
+        all[id] = current;
+        writeLikes(all);
+        updateLikeButton(btn, current);
+      });
+    });
+  }
+
+  initBlogLikes();
+
+  /* ============================================================
+     7. 页脚年份
      ============================================================ */
   const yearEl = $("#year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   /* ============================================================
-     7. 博客“阅读全文”占位处理
+     8. 博客“阅读全文”占位处理
      ============================================================ */
   $$("[data-blog-link]").forEach((link) => {
     link.addEventListener("click", (e) => {
       if (link.getAttribute("href") === "#blog") {
         e.preventDefault();
         console.info(
-          `[BioResearch] 博客文章「${link.dataset.blogLink}」尚未绑定独立页面。`
+          `[BioResearch] 博客文章「${link.dataset.blogLink}」尚未绑定独立页面。` +
+            `如需发布新帖，请点击「+ 发布新帖」按钮跳转到 GitHub Discussions。`
         );
       }
     });
