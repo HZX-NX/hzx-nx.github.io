@@ -1,0 +1,42 @@
+name: 每日自动同步生物前沿论文
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: 拉取arXiv最新生物论文
+        run: |
+          curl -s "http://export.arxiv.org/api/query?search_query=cat:q-bio.*&sortBy=submittedDate&sortOrder=descending&max_results=10" > papers_raw.xml
+          python3 -c "
+import xml.etree.ElementTree as ET
+import json
+tree = ET.parse('papers_raw.xml')
+root = tree.getroot()
+ns = {'atom': 'http://www.w3.org/2005/Atom'}
+papers = []
+for entry in root.findall('atom:entry', ns):
+    title = entry.find('atom:title', ns).text.strip()
+    summary = entry.find('atom:summary', ns).text.strip()[:200] + '...'
+    published = entry.find('atom:published', ns).text[:10]
+    authors = ', '.join([a.find('atom:name', ns).text for a in entry.findall('atom:author', ns)])
+    papers.append({
+        'title': title,
+        'abstract': summary,
+        'date': published,
+        'authors': authors
+    })
+with open('papers.json', 'w', encoding='utf-8') as f:
+    json.dump(papers, f, ensure_ascii=False, indent=2)
+          "
+      - name: 提交更新论文数据
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add papers.json
+          git commit -m "🤖 自动同步最新生物前沿论文 $(date +%Y-%m-%d)" || echo "无新论文无需更新"
+          git push
