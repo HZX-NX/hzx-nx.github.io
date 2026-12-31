@@ -3,15 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的个人静态站点</title>
+    <title>生物科研实验室 - HZX-NX</title>
     <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <h1>🎉 站点部署成功！</h1>
-        <p>这是我通过GitHub Pages搭建的专属个人站点</p>
-        <button id="clickBtn">点我试试</button>
+    <!-- 分子动画背景 -->
+    <div class="molecule-bg">
+        <div class="atom atom-1"></div>
+        <div class="atom atom-2"></div>
+        <div class="atom atom-3"></div>
+        <div class="atom atom-4"></div>
+        <div class="bond bond-1"></div>
+        <div class="bond bond-2"></div>
+        <div class="bond bond-3"></div>
     </div>
-    <script src="assets/js/main.js"></script>
+
+    <!-- 顶部导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fa fa-flask"></i>
+                <span>BioLab Research</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="active">首页</a></li>
+                <li><a href="#research">研究方向</a></li>
+                <li><a href="#papers">论文成果</a></li>
+                <li><a href="#lab">实验室动态</a></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主视觉区域 -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>探索生命科学的未知边界</h1>
+            <p>专注于分子生物学、基因编辑与合成生物学前沿研究，致力于推动生物科研技术的创新与突破</p>
+            <div class="hero-btns">
+                <button class="btn primary-btn">查看最新研究</button>
+                <button class="btn outline-btn">了解实验室</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 研究方向模块 -->
+    <section id="research" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fa fa-dna"></i>
+                核心研究方向
+            </h2>
+            <div class="research-grid">
+                <div class="research-card">
+                    <div class="card-icon">
+                        <i class="fa fa-code"></i>
+                    </div>
+                    <h3>基因编辑技术</h3>
+                    <p>基于CRISPR-Cas9系统的精准基因修饰技术，探索基因治疗在遗传病领域的临床应用潜力。</p>
+                </div>
+                <div class="research-card">
+                    <div class="card-icon">
+                        <i class="fa fa-microscope"></i>
+                    </div>
+                    <h3>合成生物学</h3>
+                    <p>人工设计构建全新生物系统，开发高效微生物细胞工厂，实现高附加值生物活性物质的绿色合成。</p>
+                </div>
+                <div class="research-card">
+                    <div class="card-icon">
+                        <i class="fa fa-bar-chart"></i>
+                    </div>
+                    <h3>生物信息学</h3>
+                    <p>结合AI大模型与多组学大数据分析，挖掘生命分子机制，构建精准医疗预测模型。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>© 2025 HZX-NX 生物科研实验室 | Powered by GitHub Pages</p>
+    </footer>
 </body>
 </html>
