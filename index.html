@@ -1,21 +1,3 @@
-#!/usr/bin/env bash
-# ============================================================
-# BioResearch 站点一键上传脚本
-# 适用：Win7 + Git Bash 2.35.2
-# 仓库：HZX-NX/hzx-nx.github.io
-# ============================================================
-set -e
-
-# ---------- 0. 进入工作目录（按你的实际路径改） ----------
-# 建议放在 D 盘，避免中文/空格路径
-mkdir -p /d/bioresearch-site
-cd /d/bioresearch-site
-
-# ---------- 1. 创建目录结构 ----------
-mkdir -p assets/css assets/js
-
-# ---------- 2. 写入 index.html ----------
-cat > index.html << '__EOF_INDEX__'
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -27,8 +9,10 @@ cat > index.html << '__EOF_INDEX__'
 </head>
 <body>
 
+  <!-- 分子动态背景 -->
   <canvas id="molecule-canvas" aria-hidden="true"></canvas>
 
+  <!-- 顶部导航 -->
   <header class="site-header" id="site-header">
     <nav class="nav-container" aria-label="主导航">
       <a class="nav-brand" href="#hero">Bio<span>Research</span></a>
@@ -47,6 +31,7 @@ cat > index.html << '__EOF_INDEX__'
 
   <main>
 
+    <!-- Hero -->
     <section id="hero" class="hero">
       <div class="hero-content">
         <p class="hero-eyebrow">MOLECULAR BIOSCIENCE · RESEARCH NOTES</p>
@@ -62,62 +47,107 @@ cat > index.html << '__EOF_INDEX__'
           <a href="#research" class="btn btn-ghost">查看研究方向</a>
         </div>
         <div class="hero-stats">
-          <div class="stat"><strong id="paper-count">—</strong><span>最新论文</span></div>
-          <div class="stat"><strong>3</strong><span>核心方向</span></div>
-          <div class="stat"><strong>∞</strong><span>好奇心</span></div>
+          <div class="stat">
+            <strong id="paper-count">—</strong>
+            <span>最新论文</span>
+          </div>
+          <div class="stat">
+            <strong>3</strong>
+            <span>核心方向</span>
+          </div>
+          <div class="stat">
+            <strong>∞</strong>
+            <span>好奇心</span>
+          </div>
         </div>
       </div>
-      <div class="hero-scroll-hint" aria-hidden="true"><span></span></div>
+      <div class="hero-scroll-hint" aria-hidden="true">
+        <span></span>
+      </div>
     </section>
 
+    <!-- 研究方向 -->
     <section id="research" class="section reveal">
       <div class="section-inner">
         <div class="section-heading">
           <p class="section-label">RESEARCH FOCUS</p>
           <h2>核心研究方向</h2>
-          <p class="section-desc">围绕三个相互交叉的方向，从序列设计到系统功能，再到数据解释。</p>
+          <p class="section-desc">
+            围绕三个相互交叉的方向，从序列设计到系统功能，再到数据解释。
+          </p>
         </div>
+
         <div class="research-grid">
           <article class="glass-card research-card">
             <div class="card-icon" aria-hidden="true">✂️</div>
             <h3>基因编辑技术</h3>
-            <p>关注 CRISPR-Cas 系统在真核细胞中的精准递送、碱基编辑与先导编辑（Prime Editing）的效率与脱靶控制，以及新型 RNA 引导核酸酶的设计逻辑。</p>
-            <ul class="card-tags"><li>CRISPR-Cas</li><li>Prime Editing</li><li>递送系统</li></ul>
+            <p>
+              关注 CRISPR-Cas 系统在真核细胞中的精准递送、碱基编辑与先导编辑（Prime Editing）的
+              效率与脱靶控制，以及新型 RNA 引导核酸酶的设计逻辑。
+            </p>
+            <ul class="card-tags">
+              <li>CRISPR-Cas</li>
+              <li>Prime Editing</li>
+              <li>递送系统</li>
+            </ul>
           </article>
+
           <article class="glass-card research-card">
             <div class="card-icon" aria-hidden="true">🧬</div>
             <h3>合成生物学</h3>
-            <p>从基因线路、无细胞表达系统到代谢通路重编程，探索如何用可预测的元件构建具有新功能的细胞与无细胞体系，并关注生物安全与伦理边界。</p>
-            <ul class="card-tags"><li>基因线路</li><li>无细胞系统</li><li>代谢工程</li></ul>
+            <p>
+              从基因线路、无细胞表达系统到代谢通路重编程，探索如何用可预测的元件构建具有新功能的
+              细胞与无细胞体系，并关注生物安全与伦理边界。
+            </p>
+            <ul class="card-tags">
+              <li>基因线路</li>
+              <li>无细胞系统</li>
+              <li>代谢工程</li>
+            </ul>
           </article>
+
           <article class="glass-card research-card">
             <div class="card-icon" aria-hidden="true">📊</div>
             <h3>生物信息学</h3>
-            <p>利用单细胞转录组、长读长测序与机器学习方法，解析细胞异质性、调控网络与进化约束，把高维数据转化为可检验的生物学假设。</p>
-            <ul class="card-tags"><li>单细胞组学</li><li>调控网络</li><li>机器学习</li></ul>
+            <p>
+              利用单细胞转录组、长读长测序与机器学习方法，解析细胞异质性、调控网络与进化约束，
+              把高维数据转化为可检验的生物学假设。
+            </p>
+            <ul class="card-tags">
+              <li>单细胞组学</li>
+              <li>调控网络</li>
+              <li>机器学习</li>
+            </ul>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- 前沿论文 -->
     <section id="papers" class="section section-alt reveal">
       <div class="section-inner">
         <div class="section-heading">
           <p class="section-label">LATEST FROM ARXIV</p>
           <h2>生物前沿研究动态</h2>
-          <p class="section-desc">自动同步 arXiv 定量生物学（q-bio）最新论文。数据来自 arXiv 公开 API。</p>
+          <p class="section-desc">
+            自动同步 arXiv 定量生物学（q-bio）最新论文。数据来自 arXiv 公开 API。
+          </p>
         </div>
+
         <div class="papers-status" id="papers-status">
           <div class="spinner" aria-hidden="true"></div>
           <span id="papers-status-text">正在拉取最新论文…</span>
         </div>
+
         <div class="paper-list" id="paper-list" aria-live="polite"></div>
+
         <p class="papers-source" id="papers-source" hidden>
           数据来源：<a href="https://arxiv.org/list/q-bio/recent" target="_blank" rel="noopener noreferrer">arXiv q-bio</a>
         </p>
       </div>
     </section>
 
+    <!-- 科研博客 -->
     <section id="blog" class="section reveal">
       <div class="section-inner">
         <div class="section-heading">
@@ -125,40 +155,66 @@ cat > index.html << '__EOF_INDEX__'
           <h2>科研博客</h2>
           <p class="section-desc">实验记录、方法复盘与工具评测，写给未来的自己。</p>
         </div>
+
         <div class="blog-grid">
           <article class="glass-card blog-card">
-            <div class="blog-meta"><time datetime="2026-12-18">2026-12-18</time><span class="blog-tag">基因编辑</span></div>
+            <div class="blog-meta">
+              <time datetime="2026-12-18">2026-12-18</time>
+              <span class="blog-tag">基因编辑</span>
+            </div>
             <h3>先导编辑在非分裂细胞中的递送瓶颈与可能出路</h3>
-            <p>梳理近期关于 RNP 递送、AAV 载荷限制与脂质纳米颗粒靶向性的文献，讨论在终末分化细胞中提高先导编辑效率的几个务实策略。</p>
+            <p>
+              梳理近期关于 RNP 递送、AAV 载荷限制与脂质纳米颗粒靶向性的文献，讨论在终末分化细胞中
+              提高先导编辑效率的几个务实策略。
+            </p>
             <a href="#blog" class="text-link" data-blog-link="prime-editing">阅读全文 →</a>
           </article>
+
           <article class="glass-card blog-card">
-            <div class="blog-meta"><time datetime="2026-12-05">2026-12-05</time><span class="blog-tag">生物信息学</span></div>
+            <div class="blog-meta">
+              <time datetime="2026-12-05">2026-12-05</time>
+              <span class="blog-tag">生物信息学</span>
+            </div>
             <h3>单细胞数据整合中的批次校正：什么时候该"校正"，什么时候不该</h3>
-            <p>用几个公开数据集对比 Harmony、scVI 与 Seurat CCA 的表现，强调过度校正对真实生物学差异的抹除风险，并给出可视化检查清单。</p>
+            <p>
+              用几个公开数据集对比 Harmony、scVI 与 Seurat CCA 的表现，强调过度校正对真实生物
+              学差异的抹除风险，并给出可视化检查清单。
+            </p>
             <a href="#blog" class="text-link" data-blog-link="batch-correction">阅读全文 →</a>
           </article>
+
           <article class="glass-card blog-card">
-            <div class="blog-meta"><time datetime="2026-11-22">2026-11-22</time><span class="blog-tag">合成生物学</span></div>
+            <div class="blog-meta">
+              <time datetime="2026-11-22">2026-11-22</time>
+              <span class="blog-tag">合成生物学</span>
+            </div>
             <h3>无细胞表达系统的"即用型"改造：从冻干到现场合成</h3>
-            <p>记录一次无细胞体系冻干保护的尝试：海藻糖与蔗糖配比、复水条件对 GFP 产量的影响，以及和传统细胞表达相比的边界条件。</p>
+            <p>
+              记录一次无细胞体系冻干保护的尝试：海藻糖与蔗糖配比、复水条件对 GFP 产量的影响，
+              以及和传统细胞表达相比的边界条件。
+            </p>
             <a href="#blog" class="text-link" data-blog-link="cell-free">阅读全文 →</a>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- 留言交流 -->
     <section id="comments" class="section section-alt reveal">
       <div class="section-inner">
         <div class="section-heading">
           <p class="section-label">DISCUSSION</p>
           <h2>学术交流留言</h2>
-          <p class="section-desc">由 Giscus 驱动，评论以 GitHub Discussions 形式保存在 <code>HZX-NX/hzx-nx.github.io</code> 仓库中。登录 GitHub 账号即可留言。</p>
+          <p class="section-desc">
+            由 Giscus 驱动，评论以 GitHub Discussions 形式保存在
+            <code>HZX-NX/hzx-nx.github.io</code> 仓库中。登录 GitHub 账号即可留言。
+          </p>
         </div>
+
         <div class="giscus-wrap">
           <div class="giscus" id="giscus-container"></div>
           <div class="giscus-setup-notice" id="giscus-notice" hidden>
-            <p>评论区尚未完成 Giscus 配置。请按页面底部说明填写 <code>repoId</code> 与 <code>categoryId</code> 后刷新。</p>
+            <p>评论区尚未完成 Giscus 配置。请按 <code>assets/js/main.js</code> 中 <code>GISCUS_CONFIG</code> 的注释填写 <code>repoId</code> 与 <code>categoryId</code> 后刷新。</p>
           </div>
         </div>
       </div>
@@ -169,599 +225,13 @@ cat > index.html << '__EOF_INDEX__'
   <footer class="site-footer">
     <div class="footer-inner">
       <p>© <span id="year"></span> BioResearch · 个人科研站点</p>
-      <p class="footer-meta">Powered by <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a> · 内容采用 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+      <p class="footer-meta">
+        Powered by <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a>
+        · 内容采用 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+      </p>
     </div>
   </footer>
 
   <script src="assets/js/main.js?v=20261231" defer></script>
 </body>
 </html>
-__EOF_INDEX__
-
-# ---------- 3. 写入 assets/css/style.css ----------
-cat > assets/css/style.css << '__EOF_CSS__'
-:root {
-  --bg-deep: #0c3b2e;
-  --bg-lake: #2d6a9f;
-  --accent: #4ecdc4;
-  --accent-soft: rgba(78, 205, 196, 0.16);
-  --accent-border: rgba(78, 205, 196, 0.34);
-  --text: #e9f3f1;
-  --text-muted: #b7cdc8;
-  --text-dim: #8ea9a3;
-  --glass: rgba(12, 59, 46, 0.36);
-  --glass-strong: rgba(12, 59, 46, 0.58);
-  --glass-border: rgba(160, 220, 210, 0.14);
-  --radius-lg: 18px;
-  --radius-md: 12px;
-  --nav-h: 64px;
-  --shadow-soft: 0 18px 44px rgba(0, 0, 0, 0.22);
-  --transition: 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
-  color: var(--text);
-  background: linear-gradient(155deg, var(--bg-deep) 0%, #0f4a3a 38%, var(--bg-lake) 100%);
-  background-attachment: fixed;
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-
-#molecule-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.72; }
-
-.site-header, main, .site-footer { position: relative; z-index: 2; }
-
-.section { padding: 96px 24px; position: relative; }
-.section-alt { background: rgba(6, 32, 26, 0.26); }
-.section-inner { max-width: 1120px; margin: 0 auto; }
-
-.site-header {
-  position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h); z-index: 100;
-  transition: background var(--transition), box-shadow var(--transition), backdrop-filter var(--transition);
-  background: rgba(12, 59, 46, 0.18);
-  backdrop-filter: blur(6px) saturate(120%);
-  -webkit-backdrop-filter: blur(6px) saturate(120%);
-}
-.site-header.scrolled {
-  background: rgba(12, 48, 40, 0.72);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.24);
-  border-bottom: 1px solid rgba(78, 205, 196, 0.12);
-}
-
-.nav-container { max-width: 1120px; height: 100%; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.nav-brand { font-weight: 800; font-size: 1.08rem; letter-spacing: 0.04em; color: var(--text); text-decoration: none; white-space: nowrap; }
-.nav-brand span { color: var(--accent); }
-.nav-links { list-style: none; display: flex; gap: 6px; margin: 0; padding: 0; }
-.nav-link { display: block; padding: 8px 14px; border-radius: 999px; color: var(--text-muted); text-decoration: none; font-size: 0.92rem; font-weight: 500; transition: color var(--transition), background var(--transition), transform var(--transition); }
-.nav-link:hover { color: var(--text); background: rgba(78, 205, 196, 0.1); }
-.nav-link.active { color: #062c24; background: var(--accent); font-weight: 700; }
-
-.nav-toggle { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 42px; height: 42px; border: 1px solid var(--glass-border); border-radius: 10px; background: rgba(12, 59, 46, 0.4); cursor: pointer; padding: 0 9px; }
-.nav-toggle span { display: block; height: 2px; width: 100%; background: var(--text); border-radius: 2px; transition: transform var(--transition), opacity var(--transition); }
-
-.hero { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--nav-h) + 48px) 24px 72px; position: relative; }
-.hero-content { max-width: 1120px; margin: 0 auto; width: 100%; }
-.hero-eyebrow { margin: 0 0 18px; font-size: 0.78rem; letter-spacing: 0.22em; color: var(--accent); font-weight: 600; text-transform: uppercase; }
-.hero-title { margin: 0 0 22px; font-size: clamp(2.4rem, 6.2vw, 4.6rem); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
-.gradient-text { background: linear-gradient(100deg, var(--accent) 0%, #8be9e1 45%, #6cc7ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hero-subtitle { margin: 0 0 34px; max-width: 620px; font-size: clamp(0.98rem, 2vw, 1.12rem); color: var(--text-muted); }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 48px; }
-
-.btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 26px; border-radius: 999px; font-size: 0.95rem; font-weight: 700; text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition); }
-.btn-primary { background: linear-gradient(120deg, var(--accent), #3ab8b0); color: #062c24; box-shadow: 0 10px 28px rgba(78, 205, 196, 0.28); }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(78, 205, 196, 0.38); }
-.btn-ghost { background: transparent; color: var(--text); border-color: var(--accent-border); }
-.btn-ghost:hover { background: var(--accent-soft); transform: translateY(-2px); }
-
-.hero-stats { display: flex; gap: 36px; flex-wrap: wrap; }
-.stat { display: flex; flex-direction: column; gap: 2px; }
-.stat strong { font-size: 1.6rem; color: var(--accent); font-weight: 800; line-height: 1.1; }
-.stat span { font-size: 0.8rem; color: var(--text-dim); letter-spacing: 0.04em; }
-
-.hero-scroll-hint { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); width: 24px; height: 40px; border: 1.5px solid rgba(78, 205, 196, 0.4); border-radius: 14px; display: flex; justify-content: center; padding-top: 7px; }
-.hero-scroll-hint span { width: 3px; height: 7px; border-radius: 3px; background: var(--accent); animation: scrollHint 1.8s ease-in-out infinite; }
-@keyframes scrollHint { 0% { opacity: 0; transform: translateY(0); } 35% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
-
-.section-heading { margin-bottom: 44px; }
-.section-label { margin: 0 0 8px; font-size: 0.74rem; letter-spacing: 0.2em; color: var(--accent); font-weight: 700; }
-.section-heading h2 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.4vw, 2.35rem); font-weight: 800; letter-spacing: -0.015em; line-height: 1.2; }
-.section-desc { margin: 0; color: var(--text-muted); max-width: 620px; font-size: 0.96rem; }
-
-.glass-card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); padding: 28px; backdrop-filter: blur(14px) saturate(130%); -webkit-backdrop-filter: blur(14px) saturate(130%); box-shadow: var(--shadow-soft); transition: transform var(--transition), border-color var(--transition), background var(--transition), box-shadow var(--transition); }
-
-.research-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-.research-card { display: flex; flex-direction: column; }
-.research-card:hover { transform: translateY(-8px); border-color: var(--accent-border); background: var(--glass-strong); box-shadow: 0 26px 54px rgba(0, 0, 0, 0.3); }
-.card-icon { font-size: 1.9rem; margin-bottom: 14px; line-height: 1; }
-.research-card h3 { margin: 0 0 10px; font-size: 1.15rem; font-weight: 750; }
-.research-card p { margin: 0 0 18px; color: var(--text-muted); font-size: 0.9rem; flex: 1; }
-.card-tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.card-tags li { font-size: 0.72rem; padding: 4px 10px; border-radius: 999px; background: rgba(78, 205, 196, 0.1); color: var(--accent); border: 1px solid rgba(78, 205, 196, 0.18); }
-
-.papers-status { display: flex; align-items: center; gap: 14px; padding: 22px 24px; border-radius: var(--radius-md); background: var(--glass); border: 1px solid var(--glass-border); color: var(--text-muted); font-size: 0.9rem; margin-bottom: 18px; }
-.papers-status[hidden] { display: none; }
-.spinner { width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid rgba(78, 205, 196, 0.2); border-top-color: var(--accent); animation: spin 0.8s linear infinite; flex-shrink: 0; }
-@keyframes spin { to { transform: rotate(360deg); } }
-
-.paper-list { display: flex; flex-direction: column; gap: 14px; }
-.paper-item { background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius-md); padding: 20px 22px; transition: border-color var(--transition), background var(--transition), transform var(--transition); }
-.paper-item:hover { border-color: var(--accent-border); background: var(--glass-strong); transform: translateX(4px); }
-.paper-title { margin: 0 0 6px; font-size: 1rem; font-weight: 700; line-height: 1.45; }
-.paper-title a { color: var(--text); text-decoration: none; }
-.paper-title a:hover { color: var(--accent); }
-.paper-meta { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 8px; font-size: 0.78rem; color: var(--text-dim); }
-.paper-meta .journal { color: var(--accent); font-weight: 600; }
-.paper-abstract { margin: 0; font-size: 0.86rem; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.papers-source { margin-top: 18px; font-size: 0.8rem; color: var(--text-dim); }
-.papers-source a { color: var(--accent); }
-.papers-empty { padding: 28px 24px; border-radius: var(--radius-md); background: var(--glass); border: 1px dashed var(--glass-border); color: var(--text-muted); font-size: 0.9rem; text-align: center; }
-
-.blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-.blog-card { display: flex; flex-direction: column; }
-.blog-card:hover { transform: translateY(-6px); border-color: var(--accent-border); background: var(--glass-strong); }
-.blog-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 0.78rem; color: var(--text-dim); }
-.blog-tag { color: var(--accent); background: rgba(78, 205, 196, 0.1); padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; }
-.blog-card h3 { margin: 0 0 10px; font-size: 1.04rem; line-height: 1.45; font-weight: 750; }
-.blog-card p { margin: 0 0 18px; color: var(--text-muted); font-size: 0.88rem; flex: 1; }
-.text-link { color: var(--accent); text-decoration: none; font-size: 0.86rem; font-weight: 600; transition: letter-spacing var(--transition), color var(--transition); }
-.text-link:hover { letter-spacing: 0.03em; color: #8be9e1; }
-
-.giscus-wrap { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--glass-border); background: rgba(6, 32, 26, 0.28); min-height: 180px; }
-.giscus { padding: 8px; }
-.giscus-setup-notice { padding: 24px; text-align: center; color: var(--text-muted); font-size: 0.88rem; }
-.giscus-setup-notice code { color: var(--accent); background: rgba(78, 205, 196, 0.1); padding: 2px 6px; border-radius: 5px; }
-
-.site-footer { border-top: 1px solid rgba(78, 205, 196, 0.1); padding: 36px 24px; background: rgba(6, 28, 23, 0.42); }
-.footer-inner { max-width: 1120px; margin: 0 auto; text-align: center; font-size: 0.84rem; color: var(--text-dim); }
-.footer-inner p { margin: 4px 0; }
-.footer-inner a { color: var(--accent); text-decoration: none; }
-.footer-inner a:hover { text-decoration: underline; }
-
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1); }
-.reveal.is-visible { opacity: 1; transform: translateY(0); }
-
-@media (max-width: 960px) {
-  .research-grid, .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 720px) {
-  .section { padding: 72px 18px; }
-  .nav-toggle { display: flex; }
-  .nav-links { position: fixed; top: var(--nav-h); left: 0; right: 0; flex-direction: column; gap: 4px; padding: 14px 18px 18px; background: rgba(10, 44, 36, 0.96); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid var(--glass-border); transform: translateY(-12px); opacity: 0; pointer-events: none; transition: opacity var(--transition), transform var(--transition); }
-  .nav-links.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
-  .nav-link { padding: 12px 14px; border-radius: 10px; }
-  .research-grid, .blog-grid { grid-template-columns: 1fr; }
-  .hero-stats { gap: 24px; }
-  .hero-actions { gap: 10px; }
-  .btn { padding: 12px 20px; font-size: 0.9rem; }
-}
-
-@media (max-width: 480px) {
-  .hero-title { font-size: 2.1rem; }
-  .paper-item { padding: 16px; }
-  .glass-card { padding: 22px; }
-  .hero-scroll-hint { display: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .spinner, .hero-scroll-hint span { animation: none; }
-}
-__EOF_CSS__
-
-# ---------- 4. 写入 assets/js/main.js ----------
-cat > assets/js/main.js << '__EOF_JS__'
-(function () {
-  "use strict";
-
-  const $ = (selector, ctx = document) => ctx.querySelector(selector);
-  const $$ = (selector, ctx = document) => Array.from(ctx.querySelectorAll(selector));
-
-  /* 1. 导航栏 */
-  const header = $("#site-header");
-  const navLinks = $$(".nav-link");
-  const navToggle = $("#nav-toggle");
-  const navLinksWrap = $("#nav-links");
-
-  function onScrollHeader() {
-    if (window.scrollY > 24) header.classList.add("scrolled");
-    else header.classList.remove("scrolled");
-  }
-  onScrollHeader();
-  window.addEventListener("scroll", onScrollHeader, { passive: true });
-
-  if (navToggle && navLinksWrap) {
-    navToggle.addEventListener("click", () => {
-      const open = navLinksWrap.classList.toggle("open");
-      navToggle.setAttribute("aria-expanded", String(open));
-    });
-    navLinksWrap.addEventListener("click", (e) => {
-      if (e.target.closest("a")) {
-        navLinksWrap.classList.remove("open");
-        navToggle.setAttribute("aria-expanded", "false");
-      }
-    });
-  }
-
-  const sections = $$("section[id]");
-  function setActiveNav() {
-    const scrollPos = window.scrollY + header.offsetHeight + 80;
-    let currentId = sections.length ? sections[0].id : "";
-    for (const section of sections) {
-      if (section.offsetTop <= scrollPos) currentId = section.id;
-    }
-    navLinks.forEach((link) => {
-      link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
-    });
-  }
-  let navTick = false;
-  window.addEventListener("scroll", () => {
-    if (!navTick) {
-      window.requestAnimationFrame(() => { setActiveNav(); navTick = false; });
-      navTick = true;
-    }
-  }, { passive: true });
-  setActiveNav();
-
-  /* 2. 滚动渐入 */
-  const revealEls = $$(".reveal");
-  if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-    revealEls.forEach((el) => revealObserver.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add("is-visible"));
-  }
-
-  /* 3. 分子背景 */
-  const canvas = $("#molecule-canvas");
-  if (canvas && canvas.getContext) {
-    const ctx = canvas.getContext("2d");
-    let width = 0, height = 0, atoms = [], rafId = null;
-    const CONFIG = {
-      density: 0.00009, minAtoms: 16, maxAtoms: 48,
-      atomRadius: [1.6, 4.2], linkDistance: 150, speed: 0.16,
-      colors: ["rgba(78, 205, 196, 0.55)", "rgba(78, 205, 196, 0.3)", "rgba(160, 230, 220, 0.4)", "rgba(110, 200, 255, 0.35)"]
-    };
-
-    function resizeCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      buildAtoms();
-    }
-
-    function randomBetween(min, max) { return min + Math.random() * (max - min); }
-
-    function buildAtoms() {
-      const count = Math.min(CONFIG.maxAtoms, Math.max(CONFIG.minAtoms, Math.floor(width * height * CONFIG.density)));
-      atoms = Array.from({ length: count }, () => ({
-        x: Math.random() * width, y: Math.random() * height,
-        vx: randomBetween(-CONFIG.speed, CONFIG.speed),
-        vy: randomBetween(-CONFIG.speed, CONFIG.speed),
-        r: randomBetween(CONFIG.atomRadius[0], CONFIG.atomRadius[1]),
-        color: CONFIG.colors[Math.floor(Math.random() * CONFIG.colors.length)],
-        phase: Math.random() * Math.PI * 2,
-        pulse: randomBetween(0.4, 1.2)
-      }));
-    }
-
-    function drawAtom(atom, time) {
-      const pulse = 1 + Math.sin(time * 0.001 * atom.pulse + atom.phase) * 0.12;
-      const radius = atom.r * pulse;
-      ctx.beginPath();
-      ctx.arc(atom.x, atom.y, radius, 0, Math.PI * 2);
-      ctx.fillStyle = atom.color;
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(atom.x, atom.y, radius + 2.2, 0, Math.PI * 2);
-      ctx.strokeStyle = atom.color.replace(/[\d.]+\)$/, "0.12)");
-      ctx.lineWidth = 1;
-      ctx.stroke();
-    }
-
-    function drawBonds() {
-      for (let i = 0; i < atoms.length; i++) {
-        for (let j = i + 1; j < atoms.length; j++) {
-          const a = atoms[i], b = atoms[j];
-          const dx = a.x - b.x, dy = a.y - b.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < CONFIG.linkDistance) {
-            const alpha = (1 - dist / CONFIG.linkDistance) * 0.3;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(78, 205, 196, ${alpha})`;
-            ctx.lineWidth = 0.85;
-            ctx.stroke();
-          }
-        }
-      }
-    }
-
-    function updateAtoms() {
-      for (const atom of atoms) {
-        atom.x += atom.vx;
-        atom.y += atom.vy;
-        if (atom.x < -20) atom.x = width + 20;
-        if (atom.x > width + 20) atom.x = -20;
-        if (atom.y < -20) atom.y = height + 20;
-        if (atom.y > height + 20) atom.y = -20;
-      }
-    }
-
-    function animate(time) {
-      ctx.clearRect(0, 0, width, height);
-      drawBonds();
-      updateAtoms();
-      atoms.forEach((atom) => drawAtom(atom, time));
-      rafId = window.requestAnimationFrame(animate);
-    }
-
-    function start() {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      resizeCanvas();
-      rafId = window.requestAnimationFrame(animate);
-    }
-
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
-      resizeCanvas();
-      ctx.clearRect(0, 0, width, height);
-      drawBonds();
-      atoms.forEach((atom) => drawAtom(atom, 0));
-    } else {
-      start();
-    }
-
-    let resizeTimer = null;
-    window.addEventListener("resize", () => {
-      window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(() => { if (reduceMotion) resizeCanvas(); else start(); }, 180);
-    });
-
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        if (rafId) { window.cancelAnimationFrame(rafId); rafId = null; }
-      } else if (!reduceMotion && !rafId) {
-        rafId = window.requestAnimationFrame(animate);
-      }
-    });
-  }
-
-  /* 4. arXiv 论文同步 */
-  const paperListEl = $("#paper-list");
-  const papersStatusEl = $("#papers-status");
-  const papersStatusText = $("#papers-status-text");
-  const papersSourceEl = $("#papers-source");
-  const paperCountEl = $("#paper-count");
-
-  const ARXIV_QUERY = "https://export.arxiv.org/api/query?search_query=cat:q-bio&start=0&max_results=8&sortBy=submittedDate&sortOrder=descending";
-  const CORS_PROXY = "https://api.allorigins.win/raw?url=";
-
-  function hidePapersStatus() { if (papersStatusEl) papersStatusEl.hidden = true; }
-
-  function showPapersMessage(message, isError = false) {
-    if (!paperListEl) return;
-    paperListEl.innerHTML = "";
-    const p = document.createElement("p");
-    p.className = "papers-empty";
-    p.textContent = message;
-    if (isError) p.style.borderColor = "rgba(255, 120, 120, 0.35)";
-    paperListEl.appendChild(p);
-  }
-
-  function parseAtomXML(xmlText) {
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(xmlText, "application/xml");
-    if (doc.querySelector("parsererror")) throw new Error("Atom XML 解析失败");
-    const entries = Array.from(doc.querySelectorAll("entry"));
-    if (!entries.length) throw new Error("未返回论文条目");
-    return entries.map((entry) => {
-      const titleEl = entry.querySelector("title");
-      const summaryEl = entry.querySelector("summary");
-      const publishedEl = entry.querySelector("published");
-      const idEl = entry.querySelector("id");
-      const links = Array.from(entry.querySelectorAll("link"));
-      const altLink = links.find((link) => link.getAttribute("rel") === "alternate");
-      const arxivIdMatch = idEl ? idEl.textContent.match(/abs\/([^v]+(?:v\d+)?)/) : null;
-      return {
-        title: titleEl ? titleEl.textContent.replace(/\s+/g, " ").trim() : "Untitled",
-        summary: summaryEl ? summaryEl.textContent.replace(/\s+/g, " ").trim() : "",
-        published: publishedEl ? publishedEl.textContent.slice(0, 10) : "",
-        url: altLink ? altLink.getAttribute("href") : (idEl ? idEl.textContent : "#"),
-        journal: "arXiv q-bio",
-        arxivId: arxivIdMatch ? arxivIdMatch[1] : ""
-      };
-    });
-  }
-
-  function renderPapers(papers) {
-    if (!paperListEl) return;
-    paperListEl.innerHTML = "";
-    papers.forEach((paper) => {
-      const article = document.createElement("article");
-      article.className = "paper-item";
-      const title = document.createElement("h3");
-      title.className = "paper-title";
-      const titleLink = document.createElement("a");
-      titleLink.href = paper.url;
-      titleLink.target = "_blank";
-      titleLink.rel = "noopener noreferrer";
-      titleLink.textContent = paper.title;
-      title.appendChild(titleLink);
-      const meta = document.createElement("p");
-      meta.className = "paper-meta";
-      const journalSpan = document.createElement("span");
-      journalSpan.className = "journal";
-      journalSpan.textContent = paper.journal;
-      const dateSpan = document.createElement("span");
-      dateSpan.textContent = paper.published;
-      meta.appendChild(journalSpan);
-      meta.appendChild(dateSpan);
-      if (paper.arxivId) {
-        const idSpan = document.createElement("span");
-        idSpan.textContent = `arXiv:${paper.arxivId}`;
-        meta.appendChild(idSpan);
-      }
-      const abstract = document.createElement("p");
-      abstract.className = "paper-abstract";
-      abstract.textContent = paper.summary || "摘要暂不可用。";
-      article.appendChild(title);
-      article.appendChild(meta);
-      article.appendChild(abstract);
-      paperListEl.appendChild(article);
-    });
-    if (paperCountEl) paperCountEl.textContent = String(papers.length);
-  }
-
-  async function fetchWithTimeout(url, timeout = 12000) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeout);
-    try {
-      const response = await fetch(url, { signal: controller.signal });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      return await response.text();
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-
-  async function loadArxivPapers() {
-    if (!paperListEl) return;
-    if (papersStatusEl) papersStatusEl.hidden = false;
-    if (papersStatusText) papersStatusText.textContent = "正在拉取最新论文…";
-    try {
-      let xmlText;
-      try {
-        xmlText = await fetchWithTimeout(ARXIV_QUERY, 10000);
-      } catch (directError) {
-        console.warn("直连 arXiv 失败，尝试 CORS 代理：", directError);
-        const proxiedUrl = CORS_PROXY + encodeURIComponent(ARXIV_QUERY);
-        xmlText = await fetchWithTimeout(proxiedUrl, 15000);
-      }
-      const papers = parseAtomXML(xmlText);
-      renderPapers(papers);
-      hidePapersStatus();
-      if (papersSourceEl) papersSourceEl.hidden = false;
-    } catch (error) {
-      console.error("arXiv 论文加载失败：", error);
-      hidePapersStatus();
-      showPapersMessage("暂时无法获取 arXiv 论文。可能是网络或 CORS 限制。你可以直接访问 arXiv q-bio 页面查看最新论文。", true);
-      if (paperCountEl) paperCountEl.textContent = "—";
-    }
-  }
-  loadArxivPapers();
-
-  /* 5. Giscus */
-  const GISCUS_CONFIG = {
-    repo: "HZX-NX/hzx-nx.github.io",
-    repoId: "YOUR_REPO_ID",
-    category: "Announcements",
-    categoryId: "YOUR_CATEGORY_ID",
-    mapping: "pathname",
-    strict: "0",
-    reactionsEnabled: "1",
-    emitMetadata: "0",
-    inputPosition: "bottom",
-    theme: "transparent_dark",
-    lang: "zh-CN",
-    loading: "lazy"
-  };
-
-  function loadGiscus() {
-    const container = $("#giscus-container");
-    const notice = $("#giscus-notice");
-    if (!container) return;
-    const isConfigured = GISCUS_CONFIG.repoId && !GISCUS_CONFIG.repoId.startsWith("YOUR_") && GISCUS_CONFIG.categoryId && !GISCUS_CONFIG.categoryId.startsWith("YOUR_");
-    if (!isConfigured) { if (notice) notice.hidden = false; return; }
-    const script = document.createElement("script");
-    script.src = "https://giscus.app/client.js";
-    script.async = true;
-    script.crossOrigin = "anonymous";
-    script.setAttribute("data-repo", GISCUS_CONFIG.repo);
-    script.setAttribute("data-repo-id", GISCUS_CONFIG.repoId);
-    script.setAttribute("data-category", GISCUS_CONFIG.category);
-    script.setAttribute("data-category-id", GISCUS_CONFIG.categoryId);
-    script.setAttribute("data-mapping", GISCUS_CONFIG.mapping);
-    script.setAttribute("data-strict", GISCUS_CONFIG.strict);
-    script.setAttribute("data-reactions-enabled", GISCUS_CONFIG.reactionsEnabled);
-    script.setAttribute("data-emit-metadata", GISCUS_CONFIG.emitMetadata);
-    script.setAttribute("data-input-position", GISCUS_CONFIG.inputPosition);
-    script.setAttribute("data-theme", GISCUS_CONFIG.theme);
-    script.setAttribute("data-lang", GISCUS_CONFIG.lang);
-    script.setAttribute("data-loading", GISCUS_CONFIG.loading);
-    container.appendChild(script);
-  }
-  loadGiscus();
-
-  /* 6. 页脚年份 */
-  const yearEl = $("#year");
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-  /* 7. 博客占位 */
-  $$("[data-blog-link]").forEach((link) => {
-    link.addEventListener("click", (e) => {
-      if (link.getAttribute("href") === "#blog") {
-        e.preventDefault();
-        console.info(`[BioResearch] 博客文章「${link.dataset.blogLink}」尚未绑定独立页面。`);
-      }
-    });
-  });
-})();
-__EOF_JS__
-
-# ---------- 5. 确认文件 ----------
-echo "===> 文件结构："
-ls -R
-
-# ---------- 6. 初始化 git ----------
-if [ ! -d .git ]; then
-  git init -b main
-fi
-
-# 配置远程（如果已存在则覆盖）
-git remote remove origin 2>/dev/null || true
-git remote add origin https://github.com/HZX-NX/hzx-nx.github.io.git
-
-# ---------- 7. 提交 ----------
-git add -A
-git commit -m "feat: 初始化生物科研个人站点（蓝绿渐变 + 分子背景 + arXiv 同步 + Giscus）" || echo "没有新改动需要提交"
-
-# ---------- 8. 处理远程已有内容（README 等） ----------
-if git ls-remote --heads origin main | grep -q main; then
-  echo "===> 远程 main 已存在，先合并远程内容..."
-  git pull origin main --allow-unrelated-histories --no-rebase -m "merge remote main" || true
-fi
-
-# ---------- 9. 推送 ----------
-echo "===> 开始推送（首次会要求输入 GitHub 用户名和 PAT）"
-echo "===> 用户名：HZX-NX"
-echo "===> 密码：粘贴你的 Personal Access Token（不是 GitHub 登录密码）"
-git push -u origin main
-
-echo ""
-echo "===> 完成！"
-echo "===> 等待 1-2 分钟后访问：https://hzx-nx.github.io"
