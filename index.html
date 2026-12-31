@@ -4,15 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="生物科研个人站点 — 基因编辑、合成生物学、生物信息学与前沿论文追踪" />
+
+  <!-- 缓存控制：GitHub Pages 不能自定义 HTTP 头，meta 只能作为辅助 -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+
   <title>BioResearch · 生物科研个人站点</title>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261231" />
+  <!-- 版本号：每次更新静态资源后把 20270101 改成新日期 -->
+  <link rel="stylesheet" href="assets/css/style.css?v=20270101" />
 </head>
 <body>
 
-  <!-- 分子动态背景 -->
   <canvas id="molecule-canvas" aria-hidden="true"></canvas>
 
-  <!-- 顶部导航 -->
   <header class="site-header" id="site-header">
     <nav class="nav-container" aria-label="主导航">
       <a class="nav-brand" href="#hero">Bio<span>Research</span></a>
@@ -31,7 +36,6 @@
 
   <main>
 
-    <!-- Hero -->
     <section id="hero" class="hero">
       <div class="hero-content">
         <p class="hero-eyebrow">MOLECULAR BIOSCIENCE · RESEARCH NOTES</p>
@@ -46,6 +50,7 @@
           <a href="#papers" class="btn btn-primary">浏览前沿论文</a>
           <a href="#research" class="btn btn-ghost">查看研究方向</a>
           <a href="https://github.com/HZX-NX" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">GitHub 主页 ↗</a>
+          <button type="button" class="btn btn-ghost" id="force-refresh-btn" title="清除本地缓存并重新加载">↻ 强制刷新</button>
         </div>
         <div class="hero-stats">
           <div class="stat">
@@ -67,7 +72,6 @@
       </div>
     </section>
 
-    <!-- 研究方向 -->
     <section id="research" class="section reveal">
       <div class="section-inner">
         <div class="section-heading">
@@ -124,7 +128,6 @@
       </div>
     </section>
 
-    <!-- 前沿论文 -->
     <section id="papers" class="section section-alt reveal">
       <div class="section-inner">
         <div class="section-heading">
@@ -148,7 +151,6 @@
       </div>
     </section>
 
-    <!-- 科研博客 -->
     <section id="blog" class="section reveal">
       <div class="section-inner">
         <div class="section-heading section-heading-row">
@@ -162,7 +164,6 @@
             href="https://github.com/HZX-NX/hzx-nx.github.io/discussions/new"
             target="_blank"
             rel="noopener noreferrer"
-            title="跳转到 GitHub Discussions 发布新帖"
           >
             + 发布新帖
           </a>
@@ -229,7 +230,6 @@
       </div>
     </section>
 
-    <!-- 留言交流 -->
     <section id="comments" class="section section-alt reveal">
       <div class="section-inner">
         <div class="section-heading">
@@ -293,6 +293,72 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=20261231" defer></script>
+  <!-- 版本号同样递增 -->
+  <script src="assets/js/main.js?v=20270101" defer></script>
+
+  <!-- Service Worker 注册 + 强制刷新按钮逻辑 -->
+  <script>
+    (function () {
+      "use strict";
+
+      // 1. 注册 Service Worker（network-first，自动清理旧缓存）
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker
+            .register("/sw.js", { updateViaCache: "none" })
+            .then(function (reg) {
+              // 主动检查更新
+              if (reg && typeof reg.update === "function") reg.update();
+              console.info("[BioResearch] Service Worker 已注册");
+            })
+            .catch(function (err) {
+              console.warn("[BioResearch] Service Worker 注册失败：", err);
+            });
+        });
+      }
+
+      // 2. 强制刷新按钮：注销 SW + 清 caches + 清 localStorage 版本键 + reload
+      var btn = document.getElementById("force-refresh-btn");
+      if (btn) {
+        btn.addEventListener("click", async function () {
+          var original = btn.textContent;
+          btn.textContent = "刷新中…";
+          btn.disabled = true;
+
+          try {
+            if ("serviceWorker" in navigator) {
+              var regs = await navigator.serviceWorker.getRegistrations();
+              await Promise.all(
+                regs.map(function (r) {
+                  return r.unregister();
+                })
+              );
+            }
+
+            if ("caches" in window) {
+              var keys = await caches.keys();
+              await Promise.all(
+                keys.map(function (k) {
+                  return caches.delete(k);
+                })
+              );
+            }
+
+            // 可选：清掉本地点赞数据，重新计数
+            try {
+              window.localStorage.removeItem("bioresearch_likes_v1");
+            } catch (e) {}
+          } catch (e) {
+            console.warn("[BioResearch] 清理缓存时出错：", e);
+          }
+
+          // 加时间戳避免被 CDN 缓存
+          var url = new URL(window.location.href);
+          url.searchParams.set("_t", String(Date.now()));
+          window.location.replace(url.toString());
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

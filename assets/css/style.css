@@ -1669,3 +1669,12 @@ main,
     animation: none;
   }
 }
+/* 可选：让按钮在 Hero 操作区里更紧凑 */
+.hero-actions .btn {
+  min-height: 44px;
+}
+
+#force-refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
